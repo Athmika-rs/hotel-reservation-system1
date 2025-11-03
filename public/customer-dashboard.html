@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - Hotel Reservation System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2>🏨 Hotel Booking</h2>
+            <div class="nav-right">
+                <span id="userName"></span>
+                <button class="btn btn-danger" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" data-tab="hotels">Browse Hotels</button>
+            <button class="tab-btn" data-tab="reservations">My Reservations</button>
+        </div>
+
+        <!-- Hotels Tab -->
+        <div class="tab-content active" id="hotelsTab">
+            <h2>Available Hotels</h2>
+            <div class="hotels-grid" id="hotelsGrid">
+                <div class="loading">Loading hotels...</div>
+            </div>
+        </div>
+
+        <!-- Reservations Tab -->
+        <div class="tab-content" id="reservationsTab">
+            <h2>My Reservations</h2>
+            <div id="userReservations">
+                <div class="loading">Loading reservations...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Book Room</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Hotel</label>
+                    <input type="text" id="bookingHotel" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <input type="text" id="bookingRoomType" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Price per Night</label>
+                    <input type="text" id="bookingPrice" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="checkIn">Check-in Date</label>
+                    <input type="date" id="checkIn" name="check_in" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkOut">Check-out Date</label>
+                    <input type="date" id="checkOut" name="check_out" required>
+                </div>
+                <div class="form-group">
+                    <label>Total Amount</label>
+                    <input type="text" id="totalAmount" readonly>
+                </div>
+                <input type="hidden" id="bookingRoomId">
+                <button type="submit" class="btn btn-primary">Proceed to Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Payment</h2>
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label>Total Amount</label>
+                    <input type="text" id="paymentAmount" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod" name="payment_method" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="credit_card">Credit Card</option>
+                        <option value="debit_card">Debit Card</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="cash">Cash</option>
+                    </select>
+                </div>
+                <input type="hidden" id="paymentReservationId">
+                <button type="submit" class="btn btn-primary">Complete Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="customer-dashboard.js"></script>
+</body>
+</html>
+
+
+
